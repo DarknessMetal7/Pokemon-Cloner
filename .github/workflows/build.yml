@@ -59,8 +59,9 @@ jobs:
 
       # Copiar os dados personal do core para o romfs ANTES do make,
       # como o PKSM faz (3ds/Makefile, regra $(ROMFS)/personal).
-      # O Makefile empacota romfs/ no .3dsx (--romfs) e o passo do
-      # CIA gera o romfs.bin com mkromfs3ds.
+      # O Makefile empacota romfs/ no .3dsx (--romfs) e o makerom
+      # monta o RomFS do .cia sozinho a partir de romfs/
+      # (RomFs.RootPath no RSF).
       - name: Copiar dados personal do core p/ romfs
         run: |
           set -e
@@ -122,18 +123,17 @@ jobs:
           test -f build/banner.bnr
           test -f build/icon.icn
           # O .cia tambem precisa do romfs (o .3dsx ja o embute via
-          # --romfs no make). mkromfs3ds vem no pacote 3dstools da
-          # imagem devkitarm (mesmo pacote do 3dsxtool); o caminho
-          # absoluto e o fallback se nao estiver no PATH.
-          MKROMFS=$(command -v mkromfs3ds || echo /opt/devkitpro/tools/bin/mkromfs3ds)
-          test -x "$MKROMFS"
-          "$MKROMFS" romfs build/romfs.bin
-          test -f build/romfs.bin
+          # --romfs no make). O makerom MONTA o RomFS sozinho a partir
+          # do diretorio (RomFs.RootPath no RSF). NUNCA passe um
+          # romfs.bin pre-gerado com mkromfs3ds no -romfs: o mkromfs3ds
+          # escreve um RomFS "nu" (sem IVFC) e o makerom rejeita com
+          # "[ROMFS ERROR] Invalid RomFS Binary." (run #15 do Cloner,
+          # mesmo erro da run #17 do Editor).
           ELF=$(find . -maxdepth 3 -name "*.elf" | head -n 1)
           test -n "$ELF"
           test -f "$ELF"
           echo "ELF=$ELF"
-          makerom -f cia -o PokemonCloner.cia -DAPP_ENCRYPTED=false -rsf PokemonClonerReal.rsf -target t -exefslogo -elf "$ELF" -icon build/icon.icn -banner build/banner.bnr -romfs build/romfs.bin -major 1 -minor 0 -micro 0
+          makerom -f cia -o PokemonCloner.cia -DAPP_ENCRYPTED=false -rsf PokemonClonerReal.rsf -target t -exefslogo -elf "$ELF" -icon build/icon.icn -banner build/banner.bnr -major 1 -minor 0 -micro 0
           ls -lh *.cia *.3dsx *.smdh
 
       - name: Upload artefato
