@@ -116,7 +116,7 @@ ASFLAGS := -g $(ARCH)
 
 LDFLAGS = -specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
-LIBS := -lctru -lcitro2d -lcitro3d -lm
+LIBS := -lcitro2d -lcitro3d -lctru -lm
 
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level
