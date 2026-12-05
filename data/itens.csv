@@ -1,0 +1,255 @@
+# itens.csv — itens seguráveis relevantes (competitivo/história) + referência
+# Colunas: item,geracao,jogos,injetavel_ou_vitrine,observacao
+# Fontes: nomes e descrições pt-BR vindos de ITEM_TABLE em
+#   pokemon-save-editor-corrigido/source/database.c (itens das listas curadas
+#   30+30, verificados no jogo); nomes oficiais conferidos um a um na PokeAPI
+#   (https://pokeapi.co). Geração de estreia conforme as listas oficiais de
+#   itens por geração (a PokeAPI não registra a estreia de forma confiável:
+#   seus game_indices incluem índices internos de gerações anteriores, ex.
+#   Lum Berry aparece com generation-ii; por isso a estreia segue as listas
+#   oficiais por geração, e não a PokeAPI).
+# Regra de vitrine: itens de Gen 8/9 não existem nos jogos de 3DS (Gen 6/7 no
+#   PKSM) — ficam só de VITRINE. Itens de Gen 1–7 existem em XY/ORAS/SM/USUM.
+#   Poke Ball / Ultra Ball / Exp. Share não são seguráveis: ficam como vitrine
+#   só para referência (não injetam em Pokémon).
+# Itens usados nas listas curadas (listas.c): Lum Berry, Choice Band, Leftovers,
+#   Light Ball, Sharp Beak, Life Orb, Black Sludge, Choice Scarf, Choice Specs,
+#   Rocky Helmet, Air Balloon, Assault Vest, Charizardite X, Blastoisinite.
+Black Belt,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Fighting.
+Charcoal,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Fire.
+Dragon Fang,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Dragon.
+Exp. Share,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,vitrine,(Key item) Divide o EXP com todo o time. [Não é item segurável — só referência; não injeta em Pokémon.]
+Hard Stone,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Rock.
+Magnet,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Electric.
+Miracle Seed,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Grass.
+Mystic Water,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Water.
+Never-Melt-Ice,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Ice.
+Poison Barb,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Poison.
+Poke Ball,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,vitrine,A bola basica para capturar Pokemon. [Não é item segurável — só referência; não injeta em Pokémon.]
+Silver Powder,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Bug.
+Soft Sand,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Ground.
+Spell Tag,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Ghost.
+Twisted Spoon,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Psychic.
+Ultra Ball,Gen 1,Gen 1 (R/B/Y) — presente em XY/ORAS/SM/USUM,vitrine,Bola com taxa de captura maior que a Great Ball. [Não é item segurável — só referência; não injeta em Pokémon.]
+Black Glasses,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Dark.
+Bright Powder,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Reduz a precisao dos golpes do oponente.
+Dragon Scale,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Evolui Seadra (sem efeito em batalha).
+Focus Band,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,10% de sobreviver com 1 HP a golpe fatal.
+King's Rock,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Golpes podem fazer o oponente recuar.
+Leftovers,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Recupera 1/16 do HP no fim de cada turno.
+Light Ball,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Dobra o Ataque e o Atq. Esp. do Pikachu.
+Lucky Punch,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Mais crítico com Chansey.
+Metal Coat,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,+20% Steel; evolui Onix e Scyther.
+Metal Powder,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Dobra a Defesa de Ditto.
+Quick Claw,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,As vezes faz o Pokemon agir primeiro.
+Scope Lens,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Aumenta a chance de acerto critico.
+Sharp Beak,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Flying.
+Stick,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Mais crítico com Farfetch'd.
+Thick Club,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Dobra o Ataque de Cubone/Marowak.
+Up-Grade,Gen 2,Gen 2 (G/S/C) — presente em XY/ORAS/SM/USUM,injetavel,Evolui Porygon (sem efeito em batalha).
+Aguav Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Recupera HP; confunde quem não gosta do sabor.
+Apicot Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+1 Def. Esp. quando o HP cai pela metade.
+Aspear Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Cura Congelamento.
+Cheri Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Cura Paralisia.
+Chesto Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Cura Sono.
+Choice Band,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+50% Ataque; mas so pode usar um golpe.
+Deep Sea Scale,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Dobra o SpD de Clamperl.
+Deep Sea Tooth,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Dobra o SpA de Clamperl.
+Figy Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Recupera HP; confunde quem não gosta do sabor.
+Full Incense,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,O portador age por último.
+Ganlon Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+1 Defesa quando o HP cai pela metade.
+Iapapa Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Recupera HP; confunde quem não gosta do sabor.
+Lansat Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+1 nível de crítico quando o HP cai pela metade.
+Lax Incense,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Reduz a precisão dos golpes do oponente.
+Leppa Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Recupera 10 PP do golpe.
+Liechi Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+1 Ataque quando o HP cai pela metade.
+Luck Incense,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Dobra o dinheiro ganho na batalha.
+Lum Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Cura qualquer problema de status ao comer.
+Mago Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Recupera HP; confunde quem não gosta do sabor.
+Mental Herb,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Cura Infatuation (apaixonado) uma vez.
+Odd Incense,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Psychic.
+Oran Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Recupera 10 HP.
+Pecha Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Cura Veneno.
+Persim Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Cura Confusão.
+Petaya Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+1 Atq. Esp. quando o HP cai pela metade.
+Pure Incense,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Menos encontros com selvagens.
+Rawst Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Cura Queimadura.
+Rock Incense,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Rock.
+Rose Incense,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Grass.
+Salac Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+1 Velocidade quando o HP cai pela metade.
+Sea Incense,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Water.
+Shell Bell,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Recupera HP igual a 1/8 do dano causado.
+Sitrus Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Recupera 1/4 do HP quando o HP cai pela metade.
+Soul Dew,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+50% SpA e SpD de Latios/Latias.
+Starf Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+2 de um stat aleatório quando o HP cai pela metade.
+Wave Incense,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder nos golpes Water.
+White Herb,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Restaura os stats que foram reduzidos.
+Wiki Berry,Gen 3,Gen 3 (R/S/E) — presente em XY/ORAS/SM/USUM,injetavel,Recupera HP; confunde quem não gosta do sabor.
+Babiri Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Steel super efetivo.
+Big Root,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Aumenta a cura de golpes drenantes.
+Black Sludge,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Cura Pokemon Poison; dano em quem nao e.
+Charti Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Rock super efetivo.
+Chilan Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Normal super efetivo.
+Choice Scarf,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,+50% Velocidade; mas so pode usar um golpe.
+Choice Specs,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,+50% Atq. Esp.; mas so pode usar um golpe.
+Chople Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Fighting super efetivo.
+Coba Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Flying super efetivo.
+Colbur Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Dark super efetivo.
+Custap Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Age primeiro no turno quando o HP cai a 1/4.
+Damp Rock,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Rain Dance dura 8 turnos.
+Destiny Knot,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Passa Infatuation e transfere status.
+Enigma Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Recupera 1/4 do HP ao levar golpe super efetivo.
+Expert Belt,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,+20% de poder em golpes super efetivos.
+Flame Orb,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Queima o portador no fim do turno.
+Focus Sash,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Sobrevive com 1 HP a um golpe fatal (HP cheio).
+Grip Claw,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Golpes de trava duram mais turnos.
+Haban Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Dragon super efetivo.
+Heat Rock,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Sunny Day dura 8 turnos.
+Icy Rock,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Hail dura 8 turnos.
+Iron Ball,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Corta a Speed pela metade; anula imunidade a Ground.
+Jaboca Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Dano no atacante físico que te acertar.
+Kasib Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Ghost super efetivo.
+Kebia Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Poison super efetivo.
+Lagging Tail,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,O portador sempre age por último.
+Life Orb,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,+30% de poder; mas perde 10% do HP por golpe.
+Light Clay,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Light Screen e Reflect duram 8 turnos.
+Metronome,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Golpe repetido fica mais forte a cada uso.
+Micle Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,O próximo golpe acerta com certeza (1 vez).
+Muscle Band,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,+10% de poder nos golpes fisicos.
+Occa Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Fire super efetivo.
+Passho Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Water super efetivo.
+Payapa Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Psychic super efetivo.
+Power Herb,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Um golpe de carregar sai em 1 turno; 1 vez.
+Razor Claw,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Aumenta a chance de acerto critico.
+Razor Fang,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Golpes podem fazer o oponente recuar.
+Rindo Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Grass super efetivo.
+Roseli Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Fairy super efetivo.
+Rowap Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Dano no atacante especial que te acertar.
+Shed Shell,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Permite trocar mesmo com trava (Arena Trap).
+Shuca Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Ground super efetivo.
+Smoke Ball,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Fuga garantida de Pokémon selvagens.
+Smooth Rock,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Sandstorm dura 8 turnos.
+Sticky Barb,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Dano por turno; passa para quem te acertar com contato.
+Tanga Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Bug super efetivo.
+Toxic Orb,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Envenena o portador (toxico) no fim do turno.
+Wacan Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Electric super efetivo.
+Wide Lens,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,+10% de precisao nos golpes.
+Wise Glasses,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,+10% de poder nos golpes especiais.
+Yache Berry,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,Resiste a um golpe Ice super efetivo.
+Zoom Lens,Gen 4,Gen 4 (D/P/Pt) — presente em XY/ORAS/SM/USUM,injetavel,+20% de precisao se agir depois do alvo.
+Absorb Bulb,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,+1 Atq. Esp. ao levar golpe Water.
+Air Balloon,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,Fica imune a golpes Ground ate levar dano.
+Binding Band,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,Aumenta o dano de golpes de trava (Bind; etc.).
+Cell Battery,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,+1 Ataque ao levar golpe Electric.
+Eject Button,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,Troca voce apos levar dano de um golpe.
+Eviolite,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,+50% Defesa e Def. Esp. de quem ainda evolui.
+Float Stone,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,O peso do portador cai pela metade.
+Red Card,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,Forca o atacante a trocar apos te acertar.
+Ring Target,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,Remove as imunidades de tipo do portador.
+Rocky Helmet,Gen 5,Gen 5 (B/W) — presente em XY/ORAS/SM/USUM,injetavel,Quem te ataca com contato perde 1/6 do HP.
+Abomasite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Abomasnow.
+Absolite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Absol.
+Aerodactylite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Aerodactyl.
+Aggronite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Aggron.
+Alakazite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Alakazam.
+Altarianite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Altaria.
+Ampharosite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Ampharos.
+Assault Vest,Gen 6,Gen 6 (XY/ORAS),injetavel,+50% Def. Esp.; mas nao pode usar golpes de status.
+Audinite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Audino.
+Banettite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Banette.
+Beedrillite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Beedrill.
+Blastoisinite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Blastoise.
+Blazikenite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Blaziken.
+Cameruptite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Camerupt.
+Charizardite X,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Charizard X.
+Charizardite Y,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Charizard Y.
+Diancite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Diancie.
+Galladite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Gallade.
+Garchompite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Garchomp.
+Gardevoirite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Gardevoir.
+Gengarite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Gengar.
+Glalitite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Glalie.
+Gyaradosite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Gyarados.
+Heracronite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Heracross.
+Houndoominite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Houndoom.
+Kangaskhanite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Kangaskhan.
+Latiasite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Latias.
+Latiosite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Latios.
+Lopunnite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Lopunny.
+Lucarionite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Lucario.
+Luminous Moss,Gen 6,Gen 6 (XY/ORAS),injetavel,+1 Def. Esp. ao levar golpe de agua.
+Manectite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Manectric.
+Mawilite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Mawile.
+Medichamite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Medicham.
+Metagrossite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Metagross.
+Mewtwonite X,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Mewtwo X.
+Mewtwonite Y,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Mewtwo Y.
+Pidgeotite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Pidgeot.
+Pinsirite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Pinsir.
+Sablenite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Sableye.
+Safety Goggles,Gen 6,Gen 6 (XY/ORAS),injetavel,Imune a po; esporos e Hail/Sandstorm.
+Salamencite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Salamence.
+Sceptilite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Sceptile.
+Scizorite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Scizor.
+Sharpedonite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Sharpedo.
+Slowbronite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Slowbro.
+Steelixite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Steelix.
+Swampertite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Swampert.
+Tyranitarite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Tyranitar.
+Venusaurite,Gen 6,Gen 6 (XY/ORAS),injetavel,Mega Stone: Mega Venusaur.
+Weakness Policy,Gen 6,Gen 6 (XY/ORAS),injetavel,+2 Ataque e +2 Atq. Esp. ao levar golpe super efetivo.
+Adrenaline Orb,Gen 7,Gen 7 (SM/USUM),injetavel,+1 Velocidade quando o portador é Intimidado.
+Aloraichium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Raichu de Alola.
+Buginium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Bug.
+Darkinium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Dark.
+Decidium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Decidueye.
+Dragonium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Dragon.
+Eevium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Eevee.
+Electric Seed,Gen 7,Gen 7 (SM/USUM),injetavel,+1 Defesa em Electric Terrain.
+Electrium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Electric.
+Fairium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Fairy.
+Fightinium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Fighting.
+Firium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Fire.
+Flyinium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Flying.
+Ghostium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Ghost.
+Grassium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Grass.
+Grassy Seed,Gen 7,Gen 7 (SM/USUM),injetavel,+1 Defesa em Grassy Terrain.
+Groundium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Ground.
+Icium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Ice.
+Incinium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Incineroar.
+Kommonium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Kommo-o.
+Lunalium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Lunala.
+Lycanium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Lycanroc.
+Marshadium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Marshadow.
+Mewnium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Mew.
+Mimikium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Mimikyu.
+Misty Seed,Gen 7,Gen 7 (SM/USUM),injetavel,+1 Def. Esp. em Misty Terrain.
+Normalium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Normal.
+Pikanium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Pikachu.
+Pikashunium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Pikachu de boné.
+Poisonium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Poison.
+Primarium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Primarina.
+Protective Pads,Gen 7,Gen 7 (SM/USUM),injetavel,Imune a efeitos de golpes de contato.
+Psychic Seed,Gen 7,Gen 7 (SM/USUM),injetavel,+1 Def. Esp. em Psychic Terrain.
+Psychium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Psychic.
+Rockium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Rock.
+Snorlium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Snorlax.
+Solganium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Solgaleo.
+Steelium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Steel.
+Tapunium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo dos Tapus.
+Terrain Extender,Gen 7,Gen 7 (SM/USUM),injetavel,Terrenos duram 8 turnos.
+Ultranecrozium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move exclusivo de Ultra Necrozma.
+Waterium Z,Gen 7,Gen 7 (SM/USUM),injetavel,Z-Crystal: Z-Move do tipo Water.
+Blunder Policy,Gen 8,Gen 8 (SwSh) — só vitrine no 3DS,vitrine,+2 Velocidade ao errar um golpe.
+Eject Pack,Gen 8,Gen 8 (SwSh) — só vitrine no 3DS,vitrine,Troca o portador ao ter um stat reduzido.
+Heavy-Duty Boots,Gen 8,Gen 8 (SwSh) — só vitrine no 3DS,vitrine,Imune a dano de entry hazards (Stealth Rock; Spikes).
+Room Service,Gen 8,Gen 8 (SwSh) — só vitrine no 3DS,vitrine,Velocidade -1 ao entrar em Trick Room.
+Throat Spray,Gen 8,Gen 8 (SwSh) — só vitrine no 3DS,vitrine,+1 Atq. Esp. ao usar golpe de som.
+Utility Umbrella,Gen 8,Gen 8 (SwSh) — só vitrine no 3DS,vitrine,Ignora os efeitos de clima no portador.
+Ability Shield,Gen 9,Gen 9 (SV) — só vitrine no 3DS,vitrine,A habilidade do portador não pode ser alterada.
+Booster Energy,Gen 9,Gen 9 (SV) — só vitrine no 3DS,vitrine,Ativa a habilidade de Pokémon Paradoxo.
+Clear Amulet,Gen 9,Gen 9 (SV) — só vitrine no 3DS,vitrine,Stats do portador não podem ser reduzidos.
+Covert Cloak,Gen 9,Gen 9 (SV) — só vitrine no 3DS,vitrine,Imune a efeitos secundários de golpes.
+Loaded Dice,Gen 9,Gen 9 (SV) — só vitrine no 3DS,vitrine,Golpes multi-hit acertam 4–5 vezes.
+Mirror Herb,Gen 9,Gen 9 (SV) — só vitrine no 3DS,vitrine,Copia aumentos de stats do oponente.
+Punching Glove,Gen 9,Gen 9 (SV) — só vitrine no 3DS,vitrine,+10% em golpes de soco; sem contato.

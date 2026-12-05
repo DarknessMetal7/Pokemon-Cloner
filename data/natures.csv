@@ -1,0 +1,32 @@
+# natures.csv — as 25 natures
+# Colunas: nature,aumenta,diminui,jogos,injetavel_ou_vitrine
+# Fontes: dados dos jogos oficiais (natures existem desde a Gen 3; PokeAPI
+#   confirma os efeitos via stat_changes). "-" = nature neutra (não altera stats).
+# Regra de vitrine: todas as 25 natures existem nos jogos de 3DS (Gen 6/7) —
+#   todas INJETÁVEIS. Não há nature de Gen 8/9.
+# aumenta/diminui usam os códigos de stats de especies.csv (atk/def/spa/spd/spe).
+Hardy,-,-,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Lonely,atk,def,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Brave,atk,spe,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Adamant,atk,spa,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Naughty,atk,spd,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Bold,def,atk,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Docile,-,-,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Relaxed,def,spe,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Impish,def,spa,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Lax,def,spd,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Timid,spe,atk,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Hasty,spe,def,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Serious,-,-,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Jolly,spe,spa,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Naive,spe,spd,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Modest,spa,atk,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Mild,spa,def,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Quiet,spa,spe,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Bashful,-,-,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Rash,spa,spd,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Calm,spd,atk,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Gentle,spd,def,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Sassy,spd,spe,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Careful,spd,spa,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
+Quirky,-,-,Gen 3–9 (XY/ORAS/SM/USUM no 3DS),injetavel
