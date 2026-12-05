@@ -1,0 +1,146 @@
+name: Build 3DS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      # Checkout simples: o repo NAO tem submodulo de verdade.
+      # O .gitmodules existe, mas a arvore nao tem a entrada `core`
+      # (gitlink, modo 160000) — o upload via interface web do
+      # GitHub nao cria submodulos — entao `submodules: recursive`
+      # nao baixa nada. O passo "Clonar PKSM-Core" abaixo faz o
+      # download. (O `submodules: recursive` foi mantido; sem
+      # gitlink na arvore ele nao faz nada.)
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # O repo nao tem submodulo de verdade (ver comentario acima):
+      # o CI baixa o core com git clone, fixado no commit verificado
+      # em docs/pin-core.md. O --recursive traz os submodulos do
+      # core (memecrypto, pcg-cpp) e o `submodule update` os alinha
+      # com o commit fixado (o clone traz os do master).
+      - name: Clonar PKSM-Core
+        run: |
+          set -e
+          rm -rf core
+          git clone --recursive https://github.com/FlagBrew/PKSM-Core core
+          git -C core checkout 05f1be33c86d98ab379b7f0ae3db455e7782e50f
+          git -C core submodule update --init --recursive
+          git -C core rev-parse HEAD
+
+      - name: Verificar submodulos
+        run: |
+          set -e
+          test -f core/include/sav/Sav.hpp
+          test -f core/include/pkx/PK6.hpp
+          test -d core/memecrypto
+          # Dados personal do core: as tabelas Personal
+          # (personal1..personal9a) sao lidas pelo core em tempo de
+          # execucao e empacotadas no romfs. O Cloner precisa de
+          # personal1 (Gen 1), personal2 (Gen 2), personal4 (Gen 4),
+          # personal5 (Gen 5), personal6 (Gen 6) e personal7 (Gen 7).
+          test -d core/personals
+          test -f core/personals/personal1
+          test -f core/personals/personal2
+          test -f core/personals/personal4
+          test -f core/personals/personal5
+          test -f core/personals/personal6
+          test -f core/personals/personal7
+          ls core/personals
+          ls core/source
+
+      # Copiar os dados personal do core para o romfs ANTES do make,
+      # como o PKSM faz (3ds/Makefile, regra $(ROMFS)/personal).
+      # O Makefile empacota romfs/ no .3dsx (--romfs) e o passo do
+      # CIA gera o romfs.bin com mkromfs3ds.
+      - name: Copiar dados personal do core p/ romfs
+        run: |
+          set -e
+          mkdir -p romfs/personal
+          cp core/personals/* romfs/personal/
+          ls -l romfs/personal/
+
+      - name: Build 3DSX e SMDH
+        run: make
+
+      - name: Cache bannertool e makerom
+        uses: actions/cache@v4
+        id: cache-tools
+        with:
+          path: tools/bin
+          # A chave muda se o workflow mudar, ai as ferramentas sao
+          # baixadas/compiladas de novo. Sem cache (primeira execucao
+          # ou cache expirado), o passo seguinte instala tudo.
+          # (O cache cobre so tools/bin: tools/populate-romfs.sh e
+          # rastreado pelo git e nao pode ser sobrescrito pelo cache.)
+          key: 3ds-tools-bannertool-1.2.2-projectctr-${{ hashFiles('.github/workflows/build.yml') }}
+
+      - name: Instalar bannertool e makerom
+        if: steps.cache-tools.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          mkdir -p tools/bin
+          curl -fL https://github.com/Epicpkmn11/bannertool/releases/download/v1.2.2/bannertool.zip -o /tmp/bannertool.zip
+          python3 -m zipfile -e /tmp/bannertool.zip /tmp/bannertool
+          cp /tmp/bannertool/linux-x86_64/bannertool tools/bin/bannertool
+          chmod +x tools/bin/bannertool
+          test -x tools/bin/bannertool
+          rm -rf /tmp/Project_CTR
+          git clone --recursive https://github.com/3DSGuy/Project_CTR.git /tmp/Project_CTR
+          make -C /tmp/Project_CTR/makerom deps -j2
+          make -C /tmp/Project_CTR/makerom program -j2
+          cp /tmp/Project_CTR/makerom/bin/makerom tools/bin/makerom
+          chmod +x tools/bin/makerom
+          test -x tools/bin/makerom
+          ls -l tools/bin/bannertool tools/bin/makerom
+
+      - name: Build CIA
+        run: |
+          set -e
+          export PATH="$PWD/tools/bin:$PATH"
+          test -x tools/bin/bannertool
+          test -x tools/bin/makerom
+          ls -l
+          test -f PokemonClonerReal.rsf
+          BANNER=$(find . -maxdepth 2 -name "banner.png" | head -n 1)
+          ICON=$(find . -maxdepth 2 -name "icon.png" | head -n 1)
+          test -n "$BANNER"
+          test -n "$ICON"
+          echo "BANNER=$BANNER ICON=$ICON"
+          mkdir -p build
+          python3 -c "import wave,struct; w=wave.open('build/silent.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(struct.pack('<h',0)*22050); w.close()"
+          bannertool makebanner -i "$BANNER" -a build/silent.wav -o build/banner.bnr
+          bannertool makesmdh -s "Pokemon Cloner" -l "Pokemon Cloner" -p "DarknessMetal7" -i "$ICON" -o build/icon.icn
+          test -f build/banner.bnr
+          test -f build/icon.icn
+          # O .cia tambem precisa do romfs (o .3dsx ja o embute via
+          # --romfs no make). mkromfs3ds vem no pacote 3dstools da
+          # imagem devkitarm (mesmo pacote do 3dsxtool); o caminho
+          # absoluto e o fallback se nao estiver no PATH.
+          MKROMFS=$(command -v mkromfs3ds || echo /opt/devkitpro/tools/bin/mkromfs3ds)
+          test -x "$MKROMFS"
+          "$MKROMFS" romfs build/romfs.bin
+          test -f build/romfs.bin
+          ELF=$(find . -maxdepth 3 -name "*.elf" | head -n 1)
+          test -n "$ELF"
+          test -f "$ELF"
+          echo "ELF=$ELF"
+          makerom -f cia -o PokemonCloner.cia -DAPP_ENCRYPTED=false -rsf PokemonClonerReal.rsf -target t -exefslogo -elf "$ELF" -icon build/icon.icn -banner build/banner.bnr -romfs build/romfs.bin -major 1 -minor 0 -micro 0
+          ls -lh *.cia *.3dsx *.smdh
+
+      - name: Upload artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: PokemonCloner
+          path: |
+            *.3dsx
+            *.smdh
+            *.cia
