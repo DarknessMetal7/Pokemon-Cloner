@@ -66,3 +66,12 @@ AccessControlInfo:
     - gsp::Gpu
     - hid:USER
     - ldr:ro
+# Cloner (romfs): o makerom MONTA o RomFS sozinho a partir
+# deste diretorio (RootPath), com o cabecalho IVFC correto.
+# NUNCA passe um romfs.bin pre-gerado com mkromfs3ds no -romfs:
+# o mkromfs3ds escreve um RomFS "nu" (sem IVFC) e o makerom
+# rejeita com "[ROMFS ERROR] Invalid RomFS Binary." (run #15).
+# O .3dsx continua usando --romfs no make (o 3dsxtool envolve
+# o RomFS nu com o IVFC sozinho — la funciona).
+RomFs:
+  RootPath: romfs
