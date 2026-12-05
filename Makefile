@@ -33,7 +33,19 @@ SOURCES := source \
            core/source/utils \
            core/source/wcx \
            core/memecrypto
-DATA := data
+# DATA vazio de proposito: data/*.csv sao ENTRADAS dos geradores
+# (scripts/gerar_listas.py -> source/clone_data*.c;
+# tools/gen_tables.py -> source/names.h, source/formas_data.h) e NAO
+# sao dados de runtime — o app nunca le CSV (as tabelas ja estao
+# compiladas em source/, e o unico dado embutido e o sprites.t3x).
+# O template devkitPro trata DATA como arquivos binarios a embutir
+# (OFILES_BIN) e so tem regra bin2o para %.bin/%.t3x: com
+# DATA := data o make exigia especies.csv.o etc. sem regra nenhuma
+# e o build #1 do Cloner falhava com "No rule to make target
+# 'especies.csv.o'". (O V2 tem a mesma linha DATA := data, mas la
+# o diretorio data/ nem existe — o wildcard nao acha nada — por
+# isso o make dele passava.)
+DATA :=
 # romfs: o PKSM-Core le as tabelas Personal de romfs:/personal/
 # (ver include/PKSMCORE_CONFIG.h). O diretorio romfs/ e empacotado
 # no .3dsx pelo 3dsxtool (--romfs, abaixo) e no .cia pelo makerom
