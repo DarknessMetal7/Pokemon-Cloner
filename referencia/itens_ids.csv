@@ -1,0 +1,70 @@
+# itens_ids.csv — item seguravel -> ID numerico (o ID usado por pkx_set_value ITEM)
+"# Extraido de pokemon-save-editor-corrigido/source/database.c (ITEM_TABLE),"
+# IDs conferidos em items.csv (base veekun/pokedex). So inclui itens com ID conhecido;
+# itens sem ID conhecido aqui NAO podem ser usados pelo gerador de builds.
+id,nome
+2,Ultra Ball
+4,Poke Ball
+134,Lum Berry
+135,Sitrus Berry
+190,Bright Powder
+191,White Herb
+193,Exp. Share
+194,Quick Claw
+196,Mental Herb
+197,Choice Band
+198,King's Rock
+209,Scope Lens
+211,Leftovers
+213,Light Ball
+217,Black Glasses
+221,Sharp Beak
+230,Shell Bell
+242,Wide Lens
+243,Muscle Band
+244,Wise Glasses
+245,Expert Belt
+246,Light Clay
+247,Life Orb
+248,Power Herb
+249,Toxic Orb
+250,Flame Orb
+252,Focus Sash
+253,Zoom Lens
+257,Destiny Knot
+258,Black Sludge
+259,Icy Rock
+260,Smooth Rock
+261,Heat Rock
+262,Damp Rock
+264,Choice Scarf
+272,Shed Shell
+274,Choice Specs
+303,Razor Claw
+304,Razor Fang
+581,Eviolite
+583,Rocky Helmet
+584,Air Balloon
+585,Red Card
+590,Eject Button
+682,Weakness Policy
+683,Assault Vest
+688,Luminous Moss
+690,Safety Goggles
+695,Gengarite
+698,Venusaurite
+699,Charizardite X
+700,Blastoisinite
+703,Blazikenite
+705,Houndoominite
+708,Tyranitarite
+712,Lucarionite
+716,Absolite
+717,Charizardite Y
+722,Garchompite
+793,Swampertite
+794,Sceptilite
+795,Sablenite
+799,Metagrossite
+800,Sharpedonite
+810,Salamencite
