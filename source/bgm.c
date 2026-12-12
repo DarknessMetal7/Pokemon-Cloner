@@ -54,7 +54,6 @@ static void* bgm_carregar(u32* nsamples) {
             pcm = linearAlloc(chunk);
             if (pcm) {
                 memcpy(pcm, dados, chunk);
-                DSP_FlushDataCache(pcm, chunk);
             }
             break;
         }
@@ -66,13 +65,24 @@ fim:
     return pcm;
 }
 
+static int dsp_disponivel(void) {
+    /* Sem dspfirm.cdc no SD o NDSP pode crashar em titulo instalado
+     * (o HBL fornece DSP, por isso no .3dsx funcionava). Sem o
+     * arquivo: silencio, app segue normal. */
+    FILE *f = fopen("sdmc:/3ds/dspfirm.cdc", "rb");
+    if (!f) return 0;
+    fclose(f);
+    return 1;
+}
+
 void bgm_init(void) {
     u32 nsamples = 0;
     float mix[12] = {0.8f, 0.8f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     if (g_started) return;
     g_pcm = bgm_carregar(&nsamples);
     if (!g_pcm || nsamples == 0) return; /* sem BGM: silencioso */
-    if (ndspInit() != 0) { linearFree(g_pcm); g_pcm = NULL; return; }
+    if (!dsp_disponivel() || ndspInit() != 0) { linearFree(g_pcm); g_pcm = NULL; return; }
+    DSP_FlushDataCache(g_pcm, nsamples * sizeof(s16));
     ndspSetOutputMode(NDSP_OUTPUT_STEREO);
     ndspChnReset(BGM_CHN);
     ndspChnSetInterp(BGM_CHN, NDSP_INTERP_LINEAR);
