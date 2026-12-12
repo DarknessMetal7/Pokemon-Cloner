@@ -117,8 +117,16 @@ jobs:
           test -n "$ICON"
           echo "BANNER=$BANNER ICON=$ICON"
           mkdir -p build
-          python3 -c "import wave,struct; w=wave.open('build/silent.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(struct.pack('<h',0)*22050); w.close()"
-          bannertool makebanner -i "$BANNER" -a build/silent.wav -o build/banner.bnr
+          # Som do banner (Guigo, 2026-12-12): banner.wav na raiz
+          # (22050 Hz mono 16 bits, ~2,8 s). Antes era um silent.wav
+          # gerado aqui; se o banner.wav faltar, o build falha de
+          # proposito para o som nao sumir em silencio.
+          # A BGM da tela principal vai no romfs (romfs/bgm.wav,
+          # 22050 Hz mono, loop NDSP em source/bgm.c) e entra no
+          # .3dsx (--romfs) e no .cia (RomFs.RootPath) sem passo extra.
+          test -f banner.wav
+          test -f romfs/bgm.wav
+          bannertool makebanner -i "$BANNER" -a banner.wav -o build/banner.bnr
           bannertool makesmdh -s "Pokemon Cloner" -l "Pokemon Cloner" -p "DarknessMetal7" -i "$ICON" -o build/icon.icn
           test -f build/banner.bnr
           test -f build/icon.icn
