@@ -69,6 +69,33 @@ jobs:
           cp core/personals/* romfs/personal/
           ls -l romfs/personal/
 
+      # Sprites embutidos (Guigo, 2026-12-07/12): os 1.025 PNGs 96x96
+      # nao vao soltos no repo (o upload web nao aguenta 1.025
+      # arquivos) — vao num zip em tools/sprites.zip (mesmo da
+      # Pokedex) e sao extraidos aqui para romfs/sprites/ ANTES do
+      # make. Sem o zip o build falha de proposito: sprite embutido
+      # e regra, nao pode sumir em silencio. O unzip nao apaga
+      # romfs/bgm.wav nem romfs/builds/builds.bin nem romfs/personal/.
+      - name: Extrair sprites embutidos p/ romfs
+        run: |
+          set -e
+          test -f tools/sprites.zip
+          unzip -o tools/sprites.zip -d romfs/
+          test "$(ls romfs/sprites | wc -l)" -eq 1025
+          ls romfs/sprites | head -3
+
+      # Base 3+3 variacoes por jogo (aprovada pelo Guigo 2026-12-11):
+      # romfs/builds/builds.bin (46.728 variacoes, CRC c05cf56a) +
+      # musica de fundo romfs/bgm.wav. Se faltarem, o build falha de
+      # proposito (mesmo padrao do banner.wav).
+      - name: Conferir base 3+3 e musica no romfs
+        run: |
+          set -e
+          test -f romfs/builds/builds.bin
+          test "$(stat -c%s romfs/builds/builds.bin)" -eq 1123980
+          test -f romfs/bgm.wav
+          ls -lh romfs/builds/builds.bin romfs/bgm.wav
+
       - name: Build 3DSX e SMDH
         run: make
 
