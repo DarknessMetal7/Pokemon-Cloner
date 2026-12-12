@@ -4,17 +4,28 @@
 Repositório: https://github.com/DarknessMetal7/Pokemon-Cloner
 
 O Pokémon Cloner lê o save do jogo (backup do Checkpoint, arquivo
-`main`) e clona **1 dos 10 builds prontos por espécie** (#1–#1025) para
-o time ou para a caixa. **Não há nenhuma função de edição**: não dá
-para mudar nível, dinheiro, shiny, IVs ou qualquer coisa de um
-Pokémon que já existe — só escolher um build pronto e clonar.
+`main`) e clona **variações prontas 3+3 por jogo** para o time ou
+para a caixa: para cada Pokémon, em cada jogo em que ele aparece
+legitimamente, são **3 variações competitivas + 3 de história**,
+com golpes/habilidade/item legais naquele jogo (base de 46.728
+variações, 16 grupos de jogos Gen 1–7, embutida em
+`romfs/builds/builds.bin`, CRC `c05cf56a`). **Não há nenhuma função
+de edição**: só escolher uma variação pronta e clonar.
+
+Visual **Opção A estilo PKSM** (igual à Pokédex): grade de toque
+6×5 com sprites embutidos na tela de baixo, selecionado grande na
+tela de cima, página com os 6 cards. Dá para **navegar e ver os
+Pokémon sem jogo/save carregado** (menu "Ver Pokémon" → escolher o
+jogo); clonar só com save. Ao carregar o save, o contexto troca
+para o jogo do save e tudo é revalidado antes de confirmar.
 
 ## Instalar
 
 1. Instale o `.cia` pelo FBI (ou rode o `.3dsx` pelo Homebrew Launcher).
 2. No 3DS, abra o **Checkpoint** e faça backup do jogo Pokémon.
-3. Abra o Pokémon Cloner, escolha o save, a espécie, a forma e 1 das
-   10 variações, escolha time ou caixa e confirme **2 vezes**.
+3. Abra o Pokémon Cloner: veja os Pokémon sem save, ou escolha o
+   save, a espécie na grade, 1 das 6 variações, time ou caixa e
+   confirme **2 vezes**.
 4. Volte ao Checkpoint e **restaure o save** para jogar com o clone.
 
 ## Jogos suportados
@@ -22,33 +33,46 @@ Pokémon que já existe — só escolher um build pronto e clonar.
 | Geração | Jogos | Onde o save vem |
 |---|---|---|
 | Gen 1/2 | Red, Blue, Yellow, Gold, Silver, Crystal | Virtual Console (Checkpoint) |
+| Gen 3 | Ruby/Sapphire, Emerald, FireRed/LeafGreen | Só consulta (sem save) |
 | Gen 4/5 | Diamond, Pearl, Platinum, HG/SS, Black/White, Black 2/White 2 | Cartucho de DS (Checkpoint) |
 | Gen 6/7 | X/Y, ORAS, Sun/Moon, Ultra Sun/Ultra Moon | Cartucho de 3DS (Checkpoint) |
 
 O app aceita qualquer `main` que o PKSM-Core reconheça e identifica o
-jogo pelo próprio save — não pelo nome da pasta do Checkpoint.
+jogo pelo próprio save — não pelo nome da pasta do Checkpoint. Se o
+jogo do save não for reconhecido, o clone fica bloqueado (nunca
+adivinhar a versão para injetar).
 
 ## Como usar (controles)
 
-- **D-pad**: navegar. **A**: confirmar. **B**: voltar/cancelar.
-- **L/R**: pular 10 espécies. **SELECT**: filtro por geração.
-- **X** (na lista de saves): atualizar a lista. **Y**: restaura o
-  último `.bak` do jogo carregado. **START**: minimiza para o HOME Menu.
+Mesmos botões da Pokédex (convenções do PKSM):
 
-Fluxo: save → espécie (lista + busca por filtro) → forma (quando
-houver) → 10 variações (Físico, Especial, Defensor, Suporte, Setup,
-Scarf, Trick Room, Clima, Misto, Duplas) → detalhes → time/caixa →
-slot (avisa se ocupado) → confirmar 2 vezes → clone.
+- **D-pad/Circle Pad**: mover na grade / trocar card. **A**: abrir
+  página / confirmar (2× clona). **B**: voltar (no menu, 2× sai).
+- **L/R**: rolar a grade de página / trocar o card na página.
+- **X**: trocar forma (na página). **Y**: restaura o último `.bak`.
+- **START**: menu inicial. **SELECT segurado**: ajuda.
+- **Toque**: na grade, 1º toque seleciona e 2º toque abre a página;
+  barrinha lateral rola a grade; nos cards, toque só seleciona —
+  **toque nunca clona direto** (clonar é pelo botão Clonar/A, com
+  confirmação dupla).
+- Botões da grade: **Jogo** (trocar o jogo de consulta), **Save**,
+  **Geração** (filtro), **Ajuda**.
 
-## Só de vitrine
+Fluxo: menu → ver sem save (escolher jogo) ou escolher save →
+grade → página (3 Competitivo + 3 História) → confirmar 2× →
+time/caixa → slot (avisa se ocupado, confirma 2×) → clone.
 
-Builds incompatíveis com o jogo carregado aparecem com a marca
-**[VITRINE]** e o app **recusa e não escreve nada** no save. A regra
-vale para espécies, itens, natures, formas e habilidades de jogos
-posteriores ao save carregado — elas ficam na lista só para consulta.
-A decisão é do próprio PKSM-Core (`availableSpecies/Moves/Items/
-Abilities/Balls`, `formCount` e `invalidTransferReason`), não de uma
-lista nossa.
+## Contorno vermelho (não injeta neste jogo)
+
+Quem não pode ser injetado naquele jogo aparece igual aos demais,
+**só com contorno vermelho** no quadro/célula da grade, no sprite
+grande e nos cards — sem selo de texto na tela. Na página, os cards
+mostrados são os do primeiro jogo em que a espécie é legítima, com
+o nome desse jogo no cabeçalho, só para consulta; o app **recusa e
+não escreve nada** no save. A decisão final é sempre do gate do
+PKSM-Core (`availableSpecies/Moves/Items/Abilities/Balls`,
+`formCount` e `invalidTransferReason`), além da bitmask de
+legitimidade da base 3+3.
 
 ## Segurança
 
@@ -57,6 +81,7 @@ lista nossa.
 - **Backup `.bak` ANTES de qualquer escrita**, em
   `sdmc:/3ds/PokemonClone/backups/<Jogo>/<data-hora>/main.bak` — nunca
   na pasta do Checkpoint (o import do Checkpoint só aceita `main`).
+- **Confirmação dupla** antes do destino e de novo no slot do time.
 - **Verificação pós-escrita por releitura** (espécie, nível, shiny e
   DVs em Gen 1/2) + `checksumsValid()`. Se falhar, o `.bak` volta
   sozinho. Cada clone termina com `finishEditing()` + `checksumsValid()`.
@@ -65,14 +90,15 @@ lista nossa.
 - Gen 1: sem nature, habilidade, item ou shiny; IVs viram DVs
   (`IV*15/31`) e EVs viram stat exp. Gen 2: a nature vem da EXP
   (nem toda nature é possível em todo nível) e o shiny trava os DVs.
-- Gen 4: habilidade oculta **não entra** (não confirmada — fica vitrine).
-- Formas Mega usam a Mega Stone conhecida (17 mapeadas); sem ID
-  conhecido, o item original do build é mantido e a tela avisa.
+- Gen 4: habilidade oculta **não entra** (não confirmada — o gate recusa).
+- Formas Mega usam a Mega Stone conhecida; a base 3+3 é da forma
+  base e a forma escolhida (X) é aplicada por cima, sempre com o
+  gate do core conferindo antes de escrever.
 - Unown tem 28 formas (A–Z, !, ?); em Gen 2 o shiny pode mudar a letra.
 
 ## Teste antes de usar de verdade
 
-Teste primeiro num **save descartável**, um build por vez, em cada
+Teste primeiro num **save descartável**, um clone por vez, em cada
 geração/jogo, sempre com backup do Checkpoint feito antes. Se o jogo
 recusar o save, restaure o `.bak` (tecla **Y** no app) ou o backup do
 Checkpoint. Detalhes em `docs/seguranca.md`.
@@ -82,23 +108,27 @@ Checkpoint. Detalhes em `docs/seguranca.md`.
 Precisa do devkitARM + libctru + citro2d/citro3d. O workflow
 `.github/workflows/build.yml` faz tudo: clona o PKSM-Core no commit
 fixado `05f1be33c86d98ab379b7f0ae3db455e7782e50f`, copia as tabelas
-Personal para `romfs/personal/`, compila e gera `.3dsx` / `.smdh` /
-`.cia` (artefato `PokemonCloner`). Localmente:
-`./tools/populate-romfs.sh && make`.
+Personal para `romfs/personal/`, extrai os 1.025 sprites de
+`tools/sprites.zip` para `romfs/sprites/`, confere
+`romfs/builds/builds.bin` e `romfs/bgm.wav`, compila e gera
+`.3dsx` / `.smdh` / `.cia` (artefato `PokemonCloner`).
+Checagem local sem devkit: `sh tools/check_sintaxe.sh`.
 
 ## Limitações conhecidas
 
-- Não testado em 3DS real nem em saves reais — siga o protocolo de
-  teste acima.
+- A reformulação Opção A + base 3+3 ainda não foi testada em 3DS
+  real — siga o protocolo de teste acima (save descartável primeiro).
 - O índice de forma (`alternativeForm`) segue a ordem das formas
   clonáveis no CSV; o gate do core é a rede de segurança, mas um
   índice errado clonaria a forma errada em vez de falhar.
-- Builds gerados usam golpes genéricos do tipo/papel — podem não ser
-  a learnset real da espécie (marcados `gerado` na lista).
+- Variações marcadas como geradas são sugestões do modelo (papel,
+  golpes legais no jogo), não curadoria manual; as curadas vêm
+  marcadas na página.
 - PK1 `nature()`/`shiny()` não confirmados; o app não aplica
   nature/shiny em Gen 1 e a interface não promete isso.
 
 ---
+
 
 # Pokémon Cloner — Listas de clonagem (10 variações por espécie)
 
