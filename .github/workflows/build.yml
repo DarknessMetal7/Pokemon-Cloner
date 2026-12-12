@@ -153,6 +153,8 @@ jobs:
           # .3dsx (--romfs) e no .cia (RomFs.RootPath) sem passo extra.
           test -f banner.wav
           test -f romfs/bgm.wav
+          test -s banner.wav
+          md5sum banner.wav
           bannertool makebanner -i "$BANNER" -a banner.wav -o build/banner.bnr
           bannertool makesmdh -s "Pokemon Cloner" -l "Pokemon Cloner" -p "DarknessMetal7" -i "$ICON" -o build/icon.icn
           test -f build/banner.bnr
