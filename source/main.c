@@ -19,6 +19,7 @@
 #include "names.h"
 #include "formas_data.h"
 #include "sprites_t3x.h" /* Gerada pelo bin2o no build (ver Makefile). */
+#include "bgm.h" /* Musica de fundo em loop (romfs:/bgm.wav). */
 
 /* Pokemon Cloner — por Darkness Metal
  * Homebrew SO de clonagem de Pokemon (PKSM-Core, GPL-3.0, FlagBrew).
@@ -765,6 +766,7 @@ int main(int argc, char** argv) {
     botTarget = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
     textBuf = C2D_TextBufNew(UI_MAX_LINES * 64);
     romfsOk = (romfsInit() == 0);
+    if (romfsOk) bgm_init(); /* loop na tela principal; falha = silencio */
     sheet = C2D_SpriteSheetLoadFromMem(sprites_t3x, sprites_t3x_size);
     if (sheet != NULL) {
         imgTop = C2D_SpriteSheetGetImage(sheet, 0);
@@ -1014,6 +1016,7 @@ int main(int argc, char** argv) {
     if (textBuf != NULL) { C2D_TextBufDelete(textBuf); }
     C2D_Fini();
     C3D_Fini();
+    bgm_exit();
     romfsExit();
     gfxExit();
     return 0;
