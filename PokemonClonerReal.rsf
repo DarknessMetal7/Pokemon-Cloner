@@ -62,6 +62,7 @@ AccessControlInfo:
   ServiceAccessControl:
     - apt:U
     - cfg:u
+    - dsp::DSP
     - fs:USER
     - gsp::Gpu
     - hid:USER
