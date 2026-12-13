@@ -1424,6 +1424,7 @@ int main(int argc, char **argv) {
         if (ajudaSelect) {
             if (acted) drawUI();
             gspWaitForVBlank();
+            svcSleepThread(2 * 1000 * 1000LL); /* cede CPU p/ NDSP/BGM: sem desenhar, o vblank retorna na hora e o laco (prioridade 16) sufocava a musica */
             continue;
         }
         if ((kDown & KEY_TOUCH) != 0) {
@@ -1618,6 +1619,7 @@ int main(int argc, char **argv) {
         }
         if (acted) drawUI();
         gspWaitForVBlank();
+        svcSleepThread(2 * 1000 * 1000LL); /* cede CPU p/ NDSP/BGM: sem desenhar, o vblank retorna na hora e o laco (prioridade 16) sufocava a musica */
     }
 
     builds_db_fechar();
