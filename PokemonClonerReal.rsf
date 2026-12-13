@@ -26,6 +26,10 @@ AccessControlInfo:
   DisableDebug: false
   PermitMainFunctionArgument: true
   MemoryMapping:
+    # NDSP: memoria compartilhada do DSP (sem isto o .cia crasha
+    # ao abrir; o HBL ja mapeia, por isso o .3dsx funcionava).
+    - 1ff50000-1ff57fff
+    - 1ff70000-1ff77fff
     - 1f000000-1f5fffff:r
   SystemCallAccess:
     ArbitrateAddress: 34
