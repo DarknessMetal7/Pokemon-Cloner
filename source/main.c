@@ -142,6 +142,14 @@ static int dexAtual(void) { return dexCount > 0 ? dexList[dexSel] : 0; }
 static int jogoContexto(void) {
     return curBuf != NULL && curJogo >= 0 ? curJogo : contextoJogo;
 }
+/* Ao escolher/trocar o jogo (com ou sem save), o filtro de
+ * geracao reseta p/ a geracao daquele jogo: a grade abre so com
+ * os Pokemon daquela geracao. O botao Geracao continua livre
+ * depois, p/ consultar outras geracoes (contorno vermelho). */
+static void aplicarFiltroDoJogo(int jogo) {
+    if (jogo >= 0 && jogo < BUILDS_JOGOS)
+        genFilter = BUILDS_JOGO_GERACAO[jogo];
+}
 /* Incompativel no contexto: base 3+3 diz nao, ou (com save) o
  * proprio core diz que a especie nao existe naquele jogo. */
 static int incompativel(int dex) {
@@ -1260,7 +1268,10 @@ static void abrirSaveSelecionado(void) {
         return;
     }
     /* Contexto troca p/ o jogo do save; grade/pagina revalidam. */
-    if (curJogo >= 0) contextoJogo = curJogo;
+    if (curJogo >= 0) {
+        contextoJogo = curJogo;
+        aplicarFiltroDoJogo(curJogo);
+    }
     {
         char buf[160];
         snprintf(buf, sizeof(buf), "Save carregado: %s.", curGame);
@@ -1543,6 +1554,7 @@ int main(int argc, char **argv) {
             case SCR_JOGOS:
                 cancelConfirm();
                 contextoJogo = jogoSel;
+                aplicarFiltroDoJogo(contextoJogo);
                 if (curBuf != NULL && curJogo != contextoJogo) {
                     /* Ver outro jogo = consulta: solta o save p/ nao
                      * clonar no contexto errado. */
