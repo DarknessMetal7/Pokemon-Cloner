@@ -59,7 +59,9 @@
  * ja foi testada no 3DS real e a orientacao estava certa; esta
  * reconstrucao nao mexe nisso, so nos canais de cor e no tamanho.
  *
- * Formas usam o sprite da especie base (a tela avisa).
+ * Formas com sprite proprio (289, romfs:/sprites/formas/) usam
+ * esse sprite na pagina; sem sprite proprio, cai para a base e
+ * a tela avisa (ver source/formas_sprite_data.h).
  * O lodepng.c/h e o LodePNG oficial (licenca zlib, incluido aqui
  * para o build nao depender de pacote portlibs; compilado como C). */
 
@@ -243,6 +245,20 @@ static int carregar_dex(u16 dex, Sprite *sp, int maxDim) {
 
 int sprite_carregar(u16 dex, Sprite *sp) {
     return carregar_dex(dex, sp, 0);
+}
+
+int sprite_carregar_forma(int formaSprite, Sprite *sp) {
+    char path[128];
+    if (sp == NULL || formaSprite < 0) return 0;
+    memset(sp, 0, sizeof(*sp));
+    /* (1) SD: sobrescrita opcional, igual ao sprite base. */
+    snprintf(path, sizeof(path), SPRITE_DIR "/formas/%03d.png", formaSprite);
+    if (tentar_carregar(path, sp, 0)) return 1;
+    /* (2) RomFS embutido: padrao, sem configuracao do usuario. */
+    snprintf(path, sizeof(path), SPRITE_ROMFS_DIR "/formas/%03d.png",
+             formaSprite);
+    if (tentar_carregar(path, sp, 0)) return 1;
+    return 0;
 }
 
 int sprite_carregar_reduzido(u16 dex, Sprite *sp, int maxDim) {

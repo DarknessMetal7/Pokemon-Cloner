@@ -90,22 +90,31 @@ static int mkdirs(const char* path) {
     return 1;
 }
 
+static long file_size(const char* path);
+/* Copia atomica (tmp+rename): restore nao trunca o save antes de a
+ * copia estar completa e com o tamanho conferido (auditoria
+ * 2026-12-20, irmaos Editor/Cloner/Tomodachi). */
 static int copy_file(const char* src, const char* dst) {
     FILE* in = fopen(src, "rb");
     FILE* out;
-    u8 tmp[8192];
+    u8 buf[8192];
+    char tmp[600];
     size_t n;
     int ok = 1;
     if (!in) return 0;
-    out = fopen(dst, "wb");
+    snprintf(tmp, sizeof(tmp), "%s.tmp", dst);
+    out = fopen(tmp, "wb");
     if (!out) { fclose(in); return 0; }
-    while ((n = fread(tmp, 1, sizeof(tmp), in)) > 0) {
-        if (fwrite(tmp, 1, n, out) != n) { ok = 0; break; }
+    while ((n = fread(buf, 1, sizeof(buf), in)) > 0) {
+        if (fwrite(buf, 1, n, out) != n) { ok = 0; break; }
     }
     if (ferror(in)) ok = 0;
     if (fclose(out) != 0) ok = 0;
     fclose(in);
-    return ok;
+    if (ok && file_size(tmp) != file_size(src)) ok = 0;
+    if (!ok) { remove(tmp); return 0; }
+    if (rename(tmp, dst) != 0) { remove(tmp); return 0; }
+    return file_size(dst) == file_size(src);
 }
 
 static long file_size(const char* path) {

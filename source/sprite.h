@@ -35,9 +35,16 @@ typedef struct {
  * Retorna 1 e preenche sp (sp->ok = 1) se carregou; retorna 0 se o
  * arquivo nao existe em nenhum dos dois lugares, nao e PNG valido
  * ou e grande demais — nesse caso o app desenha o emblema do tipo
- * e continua normalmente. Formas usam o sprite da especie base
- * (ex.: Rotom-Wash mostra o Rotom) — a tela avisa isso. */
+ * e continua normalmente. */
 int sprite_carregar(u16 dex, Sprite *sp);
+
+/* Sprite da FORMA (indice em FORMA_SPRITE, formas_sprite_data.h,
+ * mesma numeracao da Pokedex): romfs:/sprites/formas/%03d.png
+ * (96x96, mesmo padrao/bswap32), com sobrescrita opcional no SD em
+ * sdmc:/3ds/PokemonCloner/sprites/formas/%03d.png.
+ * Retorna 0 se a forma nao tem sprite proprio embutido — quem
+ * chama cai para o sprite da especie base e avisa na tela. */
+int sprite_carregar_forma(int formaSprite, Sprite *sp);
 
 /* Igual a sprite_carregar(), mas pre-reduz a imagem para caber em
  * maxDim x maxDim (media de area com peso do alfa) antes de subir

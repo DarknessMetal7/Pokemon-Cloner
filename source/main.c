@@ -17,6 +17,7 @@
 #include "names.h"
 #include "moves_gen7.h"
 #include "formas_data.h"
+#include "formas_sprite_data.h" /* sprite/gen por forma */
 #include "sprite.h" /* sprites embutidos no romfs (source/sprite.c) */
 #include "sprites_t3x.h" /* Gerada pelo bin2o no build (ver Makefile). */
 #include "bgm.h" /* Musica de fundo em loop (romfs:/bgm.wav). */
@@ -41,7 +42,12 @@
  *    revalidado antes de qualquer confirmacao.
  *  - Quem nao pode ser injetado naquele jogo aparece igual aos
  *    demais, SO com contorno vermelho no quadro/celula e nos
- *    cards. Sem selo de texto na tela.
+ *    cards. Sem selo de texto na tela. Vale tambem p/ a FORMA:
+ *    forma nao clonavel ou de geracao maior que a do jogo ganha
+ *    contorno vermelho na pagina e o clone e recusado.
+ *  - Sprite grande da pagina = sprite da forma selecionada
+ *    (289 sprites de forma embutidos, mesma base da Pokedex;
+ *    forma sem sprite proprio mostra o da base, com aviso).
  * Seguranca (docs/seguranca.md): .bak fora da pasta do Checkpoint
  * ANTES de qualquer escrita; gate do proprio core; confirmacao
  * dupla; verificacao pos-escrita por releitura; restore do .bak
@@ -131,6 +137,8 @@ static int gateReason[BUILDS_POR_ESPECIE];
 static int curForm = 0;
 static char curFormName[48] = "Base";
 static int formaClonavel = 1;
+static int curFormaSprite = -1; /* indice em sprites/formas, -1 = base */
+static int curFormaGen = 0;     /* geracao em que a forma existe */
 static uint16_t curMegaStone = 0;
 
 static void setMsg(const char *m, u32 color) {
@@ -278,33 +286,52 @@ static int formasDaEspecie(int dex) {
         if (FORMAS[i].dex == dex) n++;
     return n;
 }
-/* idx 0 = base. Devolve form_index, nome, clonavel e mega stone. */
+/* idx 0 = base. Devolve form_index, nome, clonavel, mega stone,
+ * sprite da forma (FORMA_SPRITE, -1 = usar o da base) e a geracao
+ * em que a forma passou a existir (FORMA_GEN). */
 static void formaEntrada(int dex, int idx, int *form_index,
                          const char **nome, int *clonavel,
-                         uint16_t *mega_stone) {
-    static const FormaEntry *lista[64];
+                         uint16_t *mega_stone, int *sprite, int *gen) {
+    static int indices[64];
     int n = 0, i;
     for (i = 0; i < FORMAS_COUNT && n < 64; i++)
-        if (FORMAS[i].dex == dex) lista[n++] = &FORMAS[i];
+        if (FORMAS[i].dex == dex) indices[n++] = i;
     if (idx <= 0 || idx > n) {
         *form_index = 0; *nome = "Base"; *clonavel = 1; *mega_stone = 0;
+        *sprite = -1; *gen = 0;
         return;
     }
-    *form_index = lista[idx - 1]->form_index;
-    *nome = lista[idx - 1]->nome;
-    *clonavel = lista[idx - 1]->clonavel;
-    *mega_stone = lista[idx - 1]->mega_stone_item;
+    i = indices[idx - 1];
+    *form_index = FORMAS[i].form_index;
+    *nome = FORMAS[i].nome;
+    *clonavel = FORMAS[i].clonavel;
+    *mega_stone = FORMAS[i].mega_stone_item;
+    *sprite = FORMA_SPRITE[i];
+    *gen = FORMA_GEN[i];
 }
 static void aplicarForma(void) {
     const char *nm;
     formaEntrada(dexAtual(), formaIdx, &curForm, &nm,
-                 &formaClonavel, &curMegaStone);
+                 &formaClonavel, &curMegaStone,
+                 &curFormaSprite, &curFormaGen);
     snprintf(curFormName, sizeof(curFormName), "%s", nm);
 }
 
 /* Build do card como CloneBuild (p/ gate/clone via shim). */
 static void cloneDoCard(int v, CloneBuild *out) {
     builds_db_para_clone(&builds[v], out);
+}
+/* Forma incompativel com o jogo do contexto: nao clonavel em
+ * nenhum jogo (Gigantamax, Megas novas, Paradoxo...) ou forma de
+ * geracao maior que a do jogo (ex.: Alolan no Black 2, Mega no
+ * Red/Blue). Contorno vermelho na pagina e clone recusado sem
+ * escrever nada — igual a especie incompativel. */
+static int formaIncompativel(void) {
+    if (formaIdx <= 0) return 0;
+    if (!formaClonavel) return 1;
+    if (curFormaGen > 0 &&
+        curFormaGen > BUILDS_JOGO_GERACAO[jogoContexto()]) return 1;
+    return 0;
 }
 /* Gate dos 6 cards no save aberto (dry-run do core, nao escreve).
  * Sem save ou incompativel: motivo generico, A nao injeta. */
@@ -313,7 +340,7 @@ static void refreshGate(void) {
     for (v = 0; v < BUILDS_POR_ESPECIE; v++) {
         CloneBuild cb;
         PksmBuild pb;
-        if (!buildsOk || !compativel || curBuf == NULL || !formaClonavel) {
+        if (!buildsOk || !compativel || curBuf == NULL || formaIncompativel()) {
             gateReason[v] = CLONE_VITRINE_ESPECIE;
             continue;
         }
@@ -381,7 +408,8 @@ static int doClone(int v, int dest, int slot) {
     int r, box = 0, bslot = 0;
     CloneBuild cb;
     PksmBuild pb;
-    if (!buildsOk || !compativel || curBuf == NULL) return -1;
+    if (!buildsOk || !compativel || curBuf == NULL || formaIncompativel())
+        return -1;
     cloneDoCard(v, &cb);
     savefile_clone_to_pksm(&cb, curForm, curMegaStone, &pb);
     /* Gate final na hora do clone (save/contexto podem ter mudado). */
@@ -553,6 +581,8 @@ static int gradeSpritesPagina = -1;
 static int gradeSpritesGen = -1;
 static Sprite spriteGrande;
 static int spriteGrandeDex = 0;
+static int spriteGrandeForma = -2; /* sprite de forma carregado, -1 base */
+static int spriteGrandeEhBase = 1; /* 1 = mostrando sprite da base */
 
 static int paginaAtual(void) { return dexSel / GRID_PER_PAGE; }
 static int totalPaginas(void) {
@@ -574,10 +604,22 @@ static void carregarPaginaGrade(void) {
 }
 static void garantirSpriteGrande(void) {
     int dex = dexAtual();
-    if (dex == spriteGrandeDex) return;
+    /* Na pagina, o sprite grande e o da FORMA selecionada (X troca
+     * forma); na grade, sempre o da especie base. Forma sem sprite
+     * proprio (curFormaSprite < 0 ou arquivo ausente): cai para a
+     * base e a pagina avisa. */
+    int forma = (screen == SCR_PAGINA && formaIdx > 0) ? curFormaSprite : -1;
+    if (dex == spriteGrandeDex && forma == spriteGrandeForma) return;
     sprite_liberar(&spriteGrande);
     spriteGrandeDex = dex;
-    if (dex > 0) sprite_carregar((u16)dex, &spriteGrande);
+    spriteGrandeForma = forma;
+    spriteGrandeEhBase = 1;
+    if (dex <= 0) return;
+    if (forma >= 0 && sprite_carregar_forma(forma, &spriteGrande)) {
+        spriteGrandeEhBase = 0;
+        return;
+    }
+    sprite_carregar((u16)dex, &spriteGrande);
 }
 static void desenharSprite(const Sprite *sp, float cx, float cy,
                            float tamanho) {
@@ -747,15 +789,15 @@ static void desenharPaginaTopo(void) {
     contextoTexto(sub, sizeof(sub));
     cabecalho(400.0f, titulo, sub);
     painel(10.0f, 44.0f, 132.0f, 164.0f, COL_PANEL,
-           compativel ? COL_PURPLE : COL_CONTORNO);
-    if (!compativel)
+           (compativel && !formaIncompativel()) ? COL_PURPLE : COL_CONTORNO);
+    if (!compativel || formaIncompativel())
         moldura(10.0f, 44.0f, 132.0f, 164.0f, COL_CONTORNO, 3.0f);
     C2D_DrawCircleSolid(76.0f, 101.0f, 0.25f, 49.0f,
                         C2D_Color32(43, 26, 84, 255));
     desenharSprite(&spriteGrande, 76.0f, 101.0f, 92.0f);
     snprintf(buf, sizeof(buf), "Forma: %s", curFormName);
     desenharTextoCentroFit(buf, 76.0f, 156.0f, 124.0f, 0.48f, COL_CYAN);
-    if (formaIdx > 0)
+    if (formaIdx > 0 && spriteGrandeEhBase)
         desenharTextoCentro("(sprite da especie base)", 76.0f, 174.0f,
                             0.36f, COL_GRAY);
     if (formasDaEspecie(dex) > 0)
@@ -827,7 +869,7 @@ static void desenharPaginaTopo(void) {
     if (needConfirm)
         rodape(400.0f, "Aperte A DE NOVO p/ confirmar o clone!", COL_YELLOW);
     else if (msg[0] != '\0') rodape(400.0f, msg, msgColor);
-    else if (!compativel)
+    else if (!compativel || formaIncompativel())
         rodape(400.0f, "Contorno vermelho: nao injeta neste jogo. B: voltar",
                COL_GRAY);
     else if (curBuf == NULL)
@@ -852,8 +894,9 @@ static void desenharPaginaBaixo(void) {
         char buf[96], item[64];
         retCard(v, &x, &y, &w, &h);
         painel(x, y, w, h, v == varSel ? COL_PANEL : COL_PANEL2,
-               compativel ? COL_LINE : COL_CONTORNO);
-        if (!compativel) moldura(x, y, w, h, COL_CONTORNO, 2.0f);
+               (compativel && !formaIncompativel()) ? COL_LINE : COL_CONTORNO);
+        if (!compativel || formaIncompativel())
+            moldura(x, y, w, h, COL_CONTORNO, 2.0f);
         if (v == varSel) {
             moldura(x - 2.0f, y - 2.0f, w + 4.0f, h + 4.0f, COL_CYAN, 3.0f);
             moldura(x, y, w, h, COL_YELLOW, 1.0f);
@@ -1201,8 +1244,9 @@ static void trocarForma(int dir) {
     if (formaIdx < 0) formaIdx += n + 1;
     cancelConfirm();
     refreshPagina();
-    if (!formaClonavel)
-        setMsg("Essa forma nao clona. Nada sera escrito.", COL_YELLOW);
+    if (formaIncompativel())
+        setMsg("Essa forma nao existe neste jogo. Nada sera escrito.",
+               COL_YELLOW);
 }
 /* A na pagina: fluxo de clone com confirmacao dupla. Toque no
  * botao Clonar chama esta mesma funcao (nunca clona direto). */
@@ -1217,8 +1261,9 @@ static void acaoClonarPagina(void) {
         cancelConfirm();
         return;
     }
-    if (!formaClonavel) {
-        setMsg("Essa forma nao clona. Nada sera escrito.", COL_YELLOW);
+    if (formaIncompativel()) {
+        setMsg("Essa forma nao existe neste jogo. Nada sera escrito.",
+               COL_YELLOW);
         cancelConfirm();
         return;
     }
@@ -1283,6 +1328,8 @@ static void abrirSaveSelecionado(void) {
         screen = SCR_PAGINA;
         if (!compativel)
             setMsg("Este Pokemon nao existe no jogo do save.", COL_YELLOW);
+        else if (formaIncompativel())
+            setMsg("Essa forma nao existe no jogo do save.", COL_YELLOW);
     } else {
         entrarGrade();
     }
@@ -1643,10 +1690,13 @@ int main(int argc, char **argv) {
     }
     if (sheet != NULL) C2D_SpriteSheetFree(sheet);
     if (textBuf != NULL) C2D_TextBufDelete(textBuf);
-    C2D_Fini();
-    C3D_Fini();
+    /* Ordem igual a Pokedex/Comparador/Editor: desliga o NDSP e
+     * desmonta o romfs ANTES de finalizar citro2d/citro3d/gfx
+     * (mesma familia do crash ao sair do Editor, 2026-12-15). */
     bgm_exit();
     romfsExit();
+    C2D_Fini();
+    C3D_Fini();
     gfxExit();
     return 0;
 }
