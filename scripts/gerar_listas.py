@@ -1807,7 +1807,7 @@ int main(int argc, char **argv)
     }
     sav_box_encrypt();
     if (g_vit > 0)
-        gui_warn("Alguns Pokemon sao vitrine neste jogo e foram pulados.");
+        gui_warn("Alguns Pokemon nao existem neste jogo e foram pulados.");
     gui_warn("Pronto! Salve o jogo no PKSM (botao de salvar).");
     return 0;
 }
