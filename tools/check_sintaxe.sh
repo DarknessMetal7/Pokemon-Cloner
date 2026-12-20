@@ -18,9 +18,12 @@ python3 - <<'PY'
 import zipfile
 z = zipfile.ZipFile("tools/sprites.zip")
 nomes = z.namelist()
-assert len(nomes) == 1025, len(nomes)
-assert nomes[0] == "sprites/0001.png" and nomes[-1] == "sprites/1025.png"
-print("sprites.zip: 1025 PNGs OK")
+base = [n for n in nomes if n.startswith("sprites/") and "/formas/" not in n]
+formas = [n for n in nomes if n.startswith("sprites/formas/")]
+assert len(base) == 1025 and base[0] == "sprites/0001.png" \
+    and base[-1] == "sprites/1025.png", len(base)
+assert len(formas) == 289, len(formas)
+print("sprites.zip: 1025 base + 289 formas OK")
 PY
 echo "== base 3+3 (builds.bin) =="
 python3 - <<'PY'
@@ -32,4 +35,15 @@ assert zlib.crc32(b[off_rec:] + b[off_dic:off_rec]) & 0xFFFFFFFF == crc
 print("builds.bin: %d bytes, CRC %08x OK" % (len(b), crc))
 print("sha256", hashlib.sha256(b).hexdigest())
 PY
+echo "== regressao (ordem de saida) =="
+python3 - <<'PYEOF'
+main = open("source/main.c").read()
+fim = main[main.rindex("builds_db_fechar();"):]
+assert fim.index("bgm_exit();") < fim.index("C2D_Fini();"), "bgm antes do citro"
+assert fim.index("romfsExit();") < fim.index("C2D_Fini();"), "romfs antes do citro"
+print("OK: bgm/romfs desligam antes do citro2d/citro3d")
+save = open("source/savefile.c").read()
+assert save.count("rename(tmp,") == 2  # escrita do save + copia backup/restore
+print("OK: escrita e copia backup/restore via tmp+rename")
+PYEOF
 echo "OK"
