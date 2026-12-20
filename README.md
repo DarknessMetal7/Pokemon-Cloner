@@ -66,7 +66,17 @@ time/caixa → slot (avisa se ocupado, confirma 2×) → clone.
 
 Quem não pode ser injetado naquele jogo aparece igual aos demais,
 **só com contorno vermelho** no quadro/célula da grade, no sprite
-grande e nos cards — sem selo de texto na tela. Na página, os cards
+grande e nos cards — sem selo de texto na tela. Vale também para a
+**forma** selecionada com X: forma não clonável (Gigantamax, Megas
+novas, Paradoxo…) ou de geração maior que a do jogo (ex.: forma de
+Alola no Black 2, Mega no Red/Blue) ganha contorno vermelho no
+quadro e nos cards da página, e o clone é recusado sem escrever
+nada. O sprite grande da página é o **sprite da forma** (289 sprites
+de forma embutidos em `romfs/sprites/formas/`, mesma base da
+Pokédex; 248 das 317 formas do Cloner têm sprite próprio — as
+agrupadas, como letras do Unown e padrões, mostram o sprite da
+espécie base com aviso na tela). Mapeamento em
+`tools/mapear_sprites_formas.py` → `source/formas_sprite_data.h`. Na página, os cards
 mostrados são os do primeiro jogo em que a espécie é legítima, com
 o nome desse jogo no cabeçalho, só para consulta; o app **recusa e
 não escreve nada** no save. A decisão final é sempre do gate do
