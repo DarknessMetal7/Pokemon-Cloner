@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 echo "== sintaxe (gcc -fsyntax-only, stubs) =="
 for f in source/main.c source/builds_db.c source/sprite.c \
          source/lodepng.c source/savefile.c source/clone_data.c \
-         source/bgm.c; do
+         source/bgm.c source/logo_som.c; do
     echo "--- $f"
     gcc -fsyntax-only -std=gnu11 -Wall -Wextra -I tools/stubs -I source "$f"
 done
@@ -45,5 +45,31 @@ print("OK: bgm/romfs desligam antes do citro2d/citro3d")
 save = open("source/savefile.c").read()
 assert save.count("rename(tmp,") == 2  # escrita do save + copia backup/restore
 print("OK: escrita e copia backup/restore via tmp+rename")
+# Splash logo Team Darkness Metal: logo AO FIM do .t3s (indice 2,
+# sem deslocar top=0/bottom=1), antes da BGM/UI, ~144 quadros,
+# pulavel, HOME via aptMainLoop, falha da logo nao impede o app.
+t3s = [l.strip() for l in open("gfx/sprites.t3s") if l.strip()
+       and not l.startswith("--")]
+assert t3s == ["top.png", "bottom.png", "logo_team.png"], t3s
+assert main.index("sair = splashLogoTeam();") < main.index("bgm_init();")
+assert main.index("sair = splashLogoTeam();") < main.index("drawUI();\n    }")
+splash = main[main.index("static int splashLogoTeam"):
+              main.index("int main(")]
+assert "frame < 144" in splash and "aptMainLoop()" in splash
+assert "hidKeysDown()" in splash and "if (!logoOk" in splash
+print("OK: splash logo_team indice 2, antes de BGM/UI, 144 quadros")
 PYEOF
+# Som oficial da logo (riff aprovado 2026-12-29): embutido
+# 22050 Hz, toca na logo, para antes da BGM, falha silenciosa.
+python3 -c "
+main=open('source/main.c').read(); som=open('source/logo_som.c').read(); dados=open('source/logo_som_data.h').read()
+assert 'logo_som_tocar();' in main and 'logo_som_parar();' in main
+assert main.index('logo_som_tocar();') < main.index('logo_som_parar();')
+assert 'LOGO_SOM_VOLUME 0.55f' in som and 'ndspExit();' in som
+assert 'dspfirm.cdc' in som and '22050 Hz' in dados
+efeito=open('source/logo_efeito.h').read()
+assert 'logo_efeito_escala' in main and 'logo_efeito_alfa' in main and 'logo_efeito_brilho' in main
+assert '0.958f' in efeito and 'escala > 1.0f ? 1.0f' in efeito
+print('  ok som/efeito da logo: riff, fade/zoom/brilho, parar antes da BGM')
+"
 echo "OK"

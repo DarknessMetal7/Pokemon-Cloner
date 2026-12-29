@@ -1,7 +1,21 @@
 # Pokémon Cloner — homebrew só de clonagem (PKSM-Core)
 
 **Homebrew só de clonagem de Pokémon, por DarknessMetal7.**
+
+> **Som da logo (2026-12-29):** a logo Team Darkness Metal entra com fade-in suave, zoom sutil centrado sem cortar, leve pulso de brilho e fade-out; junto dela toca o riff de guitarra metal oficial aprovado pelo Guigo, embutido em 22050 Hz e volume seguro; pular a logo corta o som, a BGM só começa depois e falha de áudio nunca impede o app de abrir. No teste em aparelho, confira efeito e som na logo, corte ao pular/HOME e BGM sem sobreposição.
 Repositório: https://github.com/DarknessMetal7/Pokemon-Cloner
+
+**Versão 1.1.0** (local, ainda não subida): abertura com a logo
+**Team Darkness Metal** na tela de cima (tela de baixo preta, ~2,4 s,
+qualquer botão/toque pula), antes da interface e da música. Se a
+logo não carregar, o app abre normal.
+
+**Teste da 1.1.0:** desinstale o `.cia` antigo e instale o novo
+(nunca instale por cima). Confira a logo ao abrir, pular com
+botão/toque, sair com **HOME** durante a logo e no menu, e sair com
+**START**/menu (B 2× no menu) — tudo sem crash. Clone só em **save
+descartável**, com backup do Checkpoint antes; nunca no save
+principal.
 
 O Pokémon Cloner lê o save do jogo (backup do Checkpoint, arquivo
 `main`) e clona **variações prontas 3+3 por jogo** para o time ou

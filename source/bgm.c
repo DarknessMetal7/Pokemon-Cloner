@@ -101,6 +101,7 @@ void bgm_init(void) {
 void bgm_exit(void) {
     if (!g_started) return;
     g_started = 0;
+    ndspChnSetPaused(BGM_CHN, true);
     ndspChnWaveBufClear(BGM_CHN);
     ndspExit();
     if (g_pcm) { linearFree(g_pcm); g_pcm = NULL; }

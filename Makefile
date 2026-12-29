@@ -54,7 +54,8 @@ DATA :=
 # por tools/populate-romfs.sh localmente) ANTES do make — sem eles
 # o clone falha no 3DS.
 ROMFS := romfs
-# gfx: top.png/bottom.png (gfx/sprites.t3s) sao convertidos pelo
+# gfx: top.png/bottom.png/logo_team.png (gfx/sprites.t3s, logo AO
+# FIM = indice 2, sem deslocar top=0/bottom=1) sao convertidos pelo
 # tex3ds em sprites.t3x e embutidos no executavel pelo bin2o
 # (mesmo padrao do Tomodachi Life Save Editor V4.3). Nada precisa
 # ser copiado para o SD.

@@ -21,6 +21,8 @@
 #include "sprite.h" /* sprites embutidos no romfs (source/sprite.c) */
 #include "sprites_t3x.h" /* Gerada pelo bin2o no build (ver Makefile). */
 #include "bgm.h" /* Musica de fundo em loop (romfs:/bgm.wav). */
+#include "logo_som.h"
+#include "logo_efeito.h" /* fade/zoom/brilho da logo */ /* riff oficial da logo Team Darkness Metal */
 
 /* Pokemon Cloner — por DarknessMetal7
  * Homebrew SO de clonagem de Pokemon (PKSM-Core, GPL-3.0, FlagBrew).
@@ -461,12 +463,59 @@ static int doClone(int v, int dest, int slot) {
 }
 
 /* ---------- Interface grafica (citro2d, Opcao A da Pokedex) ---------- */
+#define APP_VERSION "1.1.0" /* logo Team Darkness Metal na abertura */
+
 static C3D_RenderTarget *topTarget = NULL;
 static C3D_RenderTarget *botTarget = NULL;
 static C2D_SpriteSheet sheet = NULL;
-static C2D_Image imgTop;
-static C2D_Image imgBot;
+static C2D_Image imgTop;      /* sprites.t3s indice 0 (top.png) */
+static C2D_Image imgBot;      /* sprites.t3s indice 1 (bottom.png) */
+static C2D_Image imgLogoTeam; /* sprites.t3s indice 2 (logo_team.png,
+                               * AO FIM p/ nao deslocar 0/1) */
 static int bgOk = 0;
+static int logoOk = 0;
+
+/* Splash da logo Team Darkness Metal (400x240, tela de cima cheia;
+ * tela de baixo preta), ANTES da UI e da BGM: ~144 quadros
+ * (~2,4 s), pulavel com qualquer botao ou toque. HOME no meio:
+ * aptMainLoop() devolve falso e a funcao retorna 1 p/ o main ir
+ * direto a limpeza (sem UI/BGM). Se a logo nao carregar
+ * (sheet NULL ou indice ausente), retorna 0 e o app abre normal:
+ * a splash nunca impede o uso. */
+static int splashLogoTeam(void) {
+    int frame;
+    if (!logoOk || topTarget == NULL || botTarget == NULL) return 0;
+    logo_som_tocar(); /* riff junto da logo, antes da UI/BGM */
+    for (frame = 0; frame < 144; frame++) {
+        u32 kDown;
+        if (!aptMainLoop()) { logo_som_parar(); return 1; } /* HOME */
+        hidScanInput();
+        kDown = hidKeysDown();
+        if (kDown != 0) break; /* botao/toque pula a splash */
+        C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+        C2D_TargetClear(topTarget, C2D_Color32(0, 0, 0, 255));
+        C2D_SceneBegin(topTarget);
+        {
+            float escala = logo_efeito_escala(frame);
+            int alfa = logo_efeito_alfa(frame);
+            int brilho = logo_efeito_brilho(frame);
+            C2D_DrawImageAt(imgLogoTeam, (400.0f - 400.0f * escala) / 2.0f,
+                            (240.0f - 240.0f * escala) / 2.0f, 0.5f, NULL,
+                            escala, escala);
+            if (brilho > 0)
+                C2D_DrawRectSolid(0.0f, 0.0f, 0.85f, 400.0f, 240.0f,
+                                  C2D_Color32(255, 255, 255, (u8)brilho));
+            if (alfa > 0)
+                C2D_DrawRectSolid(0.0f, 0.0f, 0.9f, 400.0f, 240.0f,
+                                  C2D_Color32(0, 0, 0, (u8)alfa));
+        }
+        C2D_TargetClear(botTarget, C2D_Color32(0, 0, 0, 255));
+        C2D_SceneBegin(botTarget);
+        C3D_FrameEnd(0);
+    }
+    logo_som_parar(); /* pular/fim corta o riff antes da BGM */
+    return 0;
+}
 static C2D_TextBuf textBuf = NULL;
 static float uiPainelZ = 0.2f;
 static float uiTextoZ = 0.75f;
@@ -1421,14 +1470,27 @@ int main(int argc, char **argv) {
     topTarget = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
     botTarget = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
     textBuf = C2D_TextBufNew(4096);
-    romfsOk = (romfsInit() == 0);
-    if (romfsOk) bgm_init(); /* loop; falha = silencio */
     sheet = C2D_SpriteSheetLoadFromMem(sprites_t3x, sprites_t3x_size);
     if (sheet != NULL) {
-        imgTop = C2D_SpriteSheetGetImage(sheet, 0);
-        imgBot = C2D_SpriteSheetGetImage(sheet, 1);
-        bgOk = 1;
+        size_t nImagens = C2D_SpriteSheetCount(sheet);
+        if (nImagens >= 2) {
+            imgTop = C2D_SpriteSheetGetImage(sheet, 0);
+            imgBot = C2D_SpriteSheetGetImage(sheet, 1);
+            bgOk = 1;
+        }
+        if (nImagens >= 3) {
+            imgLogoTeam = C2D_SpriteSheetGetImage(sheet, 2);
+            logoOk = 1;
+        }
     }
+    /* Logo da equipe antes da UI/BGM; HOME aqui = sair limpo
+     * (sair=1 pula romfs/BGM/UI e cai na limpeza do fim, que ja
+     * tolera nada iniciado: bgm_exit sem init nao faz nada,
+     * builds_db_fechar/freeCurSave/sprite_liberar idem). */
+    sair = splashLogoTeam();
+    if (!sair) {
+    romfsOk = (romfsInit() == 0);
+    if (romfsOk) bgm_init(); /* loop; falha = silencio */
     msgColor = COL_GREEN;
     personalMask = pksmcore_personal_ok();
     scanSaves();
@@ -1442,6 +1504,7 @@ int main(int argc, char **argv) {
     else
         setMsg("Pronto. Veja os Pokemon ou escolha um save.", COL_GREEN);
     drawUI();
+    } /* fim do if (!sair) da splash */
 
     while (aptMainLoop() && !sair) {
         u32 kDown, kHeld, navHeld, dirCircle = 0;
@@ -1681,6 +1744,9 @@ int main(int argc, char **argv) {
         svcSleepThread(2 * 1000 * 1000LL); /* cede CPU p/ NDSP/BGM: sem desenhar, o vblank retorna na hora e o laco (prioridade 16) sufocava a musica */
     }
 
+    /* Saida sem crash (2026-12-22, mesmo defeito do Editor):
+     * sincronizar a GPU antes de apagar textura/target. */
+    C3D_FrameSync();
     builds_db_fechar();
     freeCurSave();
     {
@@ -1688,14 +1754,16 @@ int main(int argc, char **argv) {
         for (i = 0; i < GRID_PER_PAGE; i++) sprite_liberar(&gradeSprites[i]);
         sprite_liberar(&spriteGrande);
     }
-    if (sheet != NULL) C2D_SpriteSheetFree(sheet);
-    if (textBuf != NULL) C2D_TextBufDelete(textBuf);
+    if (sheet != NULL) { C2D_SpriteSheetFree(sheet); sheet = NULL; }
+    if (textBuf != NULL) { C2D_TextBufDelete(textBuf); textBuf = NULL; }
     /* Ordem igual a Pokedex/Comparador/Editor: desliga o NDSP e
      * desmonta o romfs ANTES de finalizar citro2d/citro3d/gfx
      * (mesma familia do crash ao sair do Editor, 2026-12-15). */
     bgm_exit();
-    romfsExit();
+    if (romfsOk) romfsExit();
     C2D_Fini();
+    if (topTarget != NULL) { C3D_RenderTargetDelete(topTarget); topTarget = NULL; }
+    if (botTarget != NULL) { C3D_RenderTargetDelete(botTarget); botTarget = NULL; }
     C3D_Fini();
     gfxExit();
     return 0;
