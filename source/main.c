@@ -475,23 +475,58 @@ static C2D_Image imgLogoTeam; /* sprites.t3s indice 2 (logo_team.png,
 static int bgOk = 0;
 static int logoOk = 0;
 
+/* Helpers de texto definidos abaixo (depois da splash):
+ * declaracao antecipada p/ a etapa Apresenta reusar a
+ * mesma fonte/desenho do app. */
+static void desenharTextoCentro(const char *texto, float cx,
+                                float y, float escala, u32 cor);
+static void desenharTextoCentroFit(const char *texto, float cx,
+                                   float y, float maxW,
+                                   float escala, u32 cor);
+
 /* Splash da logo Team Darkness Metal (400x240, tela de cima cheia;
  * tela de baixo preta), ANTES da UI e da BGM: ~144 quadros
- * (~2,4 s), pulavel com qualquer botao ou toque. HOME no meio:
+ * (~2,4 s), nao pulavel (botao/toque ignorado). HOME no meio:
  * aptMainLoop() devolve falso e a funcao retorna 1 p/ o main ir
  * direto a limpeza (sem UI/BGM). Se a logo nao carregar
  * (sheet NULL ou indice ausente), retorna 0 e o app abre normal:
  * a splash nunca impede o uso. */
 static int splashLogoTeam(void) {
     int frame;
+    /* Etapa 1 da intro da desenvolvedora (2026-12-30): texto
+     * "Team Darkness Metal Apresenta" por 90 quadros (1,5 s),
+     * fade de entrada/saida, fundo preto (sem branco), ANTES
+     * da logo com o riff (etapa 2, logo abaixo). NAO pulavel:
+     * botao/toque e consumido e ignorado (nao vaza pra UI);
+     * so o HOME do sistema fecha: aptMainLoop falso devolve o
+     * retorno de saida e o main vai pra limpeza, sem UI/BGM. */
+    if (topTarget != NULL && botTarget != NULL) {
+        int qa;
+        for (qa = 0; qa < LOGO_APRESENTA_QUADROS; qa++) {
+            int alfa;
+            if (!aptMainLoop()) return 1; /* HOME */
+            hidScanInput();
+            (void)hidKeysDown(); /* consome: nao pula */
+            alfa = logo_apresenta_alfa(qa);
+            C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+            C2D_TargetClear(topTarget, C2D_Color32(0, 0, 0, 255));
+            C2D_SceneBegin(topTarget);
+            desenharTextoCentroFit("Team Darkness Metal", 200.0f, 96.0f, 380.0f, 0.70f, COL_WHITE);
+            desenharTextoCentro("Apresenta", 200.0f, 132.0f, 0.52f, COL_PURPLE);
+            if (alfa > 0)
+                C2D_DrawRectSolid(0.0f, 0.0f, 0.99f, 400.0f, 240.0f,
+                                  C2D_Color32(0, 0, 0, (u8)alfa));
+            C2D_TargetClear(botTarget, C2D_Color32(0, 0, 0, 255));
+            C2D_SceneBegin(botTarget);
+            C3D_FrameEnd(0);
+        }
+    }
     if (!logoOk || topTarget == NULL || botTarget == NULL) return 0;
     logo_som_tocar(); /* riff junto da logo, antes da UI/BGM */
     for (frame = 0; frame < 144; frame++) {
-        u32 kDown;
         if (!aptMainLoop()) { logo_som_parar(); return 1; } /* HOME */
         hidScanInput();
-        kDown = hidKeysDown();
-        if (kDown != 0) break; /* botao/toque pula a splash */
+        (void)hidKeysDown(); /* nao pulavel: consome o botao */
         C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
         C2D_TargetClear(topTarget, C2D_Color32(0, 0, 0, 255));
         C2D_SceneBegin(topTarget);
@@ -513,7 +548,7 @@ static int splashLogoTeam(void) {
         C2D_SceneBegin(botTarget);
         C3D_FrameEnd(0);
     }
-    logo_som_parar(); /* pular/fim corta o riff antes da BGM */
+    logo_som_parar(); /* fim/HOME corta o riff antes da BGM */
     return 0;
 }
 static C2D_TextBuf textBuf = NULL;

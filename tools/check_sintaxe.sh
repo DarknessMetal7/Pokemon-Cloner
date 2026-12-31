@@ -47,7 +47,7 @@ assert save.count("rename(tmp,") == 2  # escrita do save + copia backup/restore
 print("OK: escrita e copia backup/restore via tmp+rename")
 # Splash logo Team Darkness Metal: logo AO FIM do .t3s (indice 2,
 # sem deslocar top=0/bottom=1), antes da BGM/UI, ~144 quadros,
-# pulavel, HOME via aptMainLoop, falha da logo nao impede o app.
+# nao pulavel, HOME via aptMainLoop, falha da logo nao impede o app.
 t3s = [l.strip() for l in open("gfx/sprites.t3s") if l.strip()
        and not l.startswith("--")]
 assert t3s == ["top.png", "bottom.png", "logo_team.png"], t3s
@@ -73,3 +73,14 @@ assert '0.958f' in efeito and 'escala > 1.0f ? 1.0f' in efeito
 print('  ok som/efeito da logo: riff, fade/zoom/brilho, parar antes da BGM')
 "
 echo "OK"
+
+# Intro desenvolvedora (2026-12-30): etapa "Team Darkness Metal
+# Apresenta" (90 quadros) antes da logo com riff; intro inteira
+# NAO pulavel (botao/toque consumido), HOME via aptMainLoop.
+python3 -c "
+main=open('source/main.c').read(); efeito=open('source/logo_efeito.h').read()
+assert 'LOGO_APRESENTA_QUADROS 90' in efeito and 'logo_apresenta_alfa' in main
+assert main.index('\"Apresenta\"') < main.index('logo_som_tocar();')
+assert 'hidKeysDown() != 0) break' not in main and 'para pular' not in main
+print('  ok intro: Apresenta 90q + logo 144q nao pulavel, riff depois do texto')
+"
